@@ -1,0 +1,18 @@
+---
+- name: Security update for Ubuntu only
+  hosts: pve
+  become: yes
+
+  tasks:
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+
+    - name: Install security upgrades only
+      apt:
+        upgrade: safe
+        only_upgrade: yes
+
+    - name: Autoremove old packages
+      apt:
+        autoremove: yes
